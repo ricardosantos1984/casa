@@ -1,0 +1,22 @@
+name: Vigia do n8n
+
+on:
+  schedule:
+    - cron: "37 * * * *"   # de hora a hora; o script só avisa entre as 7h e as 23h de Lisboa
+  workflow_dispatch:
+
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Ver se o n8n está vivo
+        env:
+          CASA_EMAIL: ${{ secrets.CASA_EMAIL }}
+          CASA_SENHA: ${{ secrets.CASA_SENHA }}
+          VAPID_PRIVADA: ${{ secrets.VAPID_PRIVADA }}
+        run: node scripts/vigia.mjs
